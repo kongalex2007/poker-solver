@@ -1,0 +1,10 @@
+{"sessionId":"15ee58","hypothesisId":"H1","message":"before get_root_recommendation","data":{"store_size":0,"acting_player":3,"num_players":8},"timestamp":1773093281698}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H2","message":"root strategy source","data":{"store_nonnull":true,"has_data":false,"data_num_actions":0,"actions_size":6,"used_uniform":false,"player":3}}
+{"sessionId":"15ee58","hypothesisId":"H1","message":"after get_root_recommendation","data":{"num_actions":6,"strategy":[0,0.139944,0.146279,0.182779,0.187655,0.343343],"action_evs":[0,33682.4,35207.1,43992.2,45165.6,82637.5]},"timestamp":1773093281698}

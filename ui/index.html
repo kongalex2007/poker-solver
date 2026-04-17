@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poker Solver — UI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Poker Solver</h1>
+      <p class="subtitle">Enter the hand and get recommended action with EV, equity, and strategy.</p>
+    </header>
+
+    <main>
+      <section class="card input-section">
+        <h2>Game setup</h2>
+        <div class="grid">
+          <label>Players <input type="number" id="num_players" min="2" max="9" value="2"></label>
+          <label>Dealer <input type="number" id="dealer" min="0" value="0"></label>
+          <label>Hero seat <input type="number" id="hero_seat" min="0" value="0"></label>
+          <label>Samples <input type="number" id="samples" min="1" max="2000" value="64" title="Traversals for EV (higher = smoother, slower)"></label>
+          <label class="checkbox-label" title="Off = each hand distinct (slower, more precise). On = 169 preflop buckets (faster).">
+            <input type="checkbox" id="use_bucketing" checked> Hand bucketing
+          </label>
+          <label class="checkbox-label" title="Off = explore all legal actions in CFR (slower). On = skip unlikely lines (faster).">
+            <input type="checkbox" id="prune_tree" checked> Tree pruning
+          </label>
+        </div>
+        <div class="grid">
+          <label>SB <input type="number" id="sb" min="0" value="100"></label>
+          <label>BB <input type="number" id="bb" min="0" value="200"></label>
+          <label>Ante <input type="number" id="ante" min="0" value="0"></label>
+        </div>
+        <div class="grid stacks">
+          <span>Stacks (per seat)</span>
+          <div id="stacks"></div>
+        </div>
+      </section>
+
+      <section class="card input-section">
+        <h2>Villain range</h2>
+        <p class="hint">Click cells to set range (full → half → clear). Shift+click to clear. Or edit the range string directly.</p>
+        <div id="range_grid_container"></div>
+        <div class="range-controls">
+          <input type="text" id="villain_range_input" placeholder="e.g. AA,KK,AKs,QQ or leave empty for full range" class="range-input">
+          <button type="button" id="range_full_btn">Full</button>
+          <button type="button" id="range_clear_btn">Clear</button>
+        </div>
+      </section>
+
+      <section class="card input-section">
+        <h2>Hero & board</h2>
+        <div class="grid">
+          <label>Hole cards <input type="text" id="hole_cards" placeholder="As Kh" value="As Kh"></label>
+          <label>Board <input type="text" id="board" placeholder="7c 8d 9h (optional)"></label>
+        </div>
+      </section>
+
+      <section class="card input-section">
+        <h2>Action history</h2>
+        <p class="hint">Add actions in order so that the final state is <strong>hero’s turn to act</strong>. Player index 0..N-1; type: Fold / Check / Call / Bet / Raise / AllIn. For Bet/Raise set amount (e.g. raise to 400).</p>
+        <div id="action_list"></div>
+        <div class="add-action">
+          <select id="new_player">
+            <option value="0">Player 0</option>
+            <option value="1">Player 1</option>
+          </select>
+          <select id="new_type">
+            <option value="Fold">Fold</option>
+            <option value="Check">Check</option>
+            <option value="Call">Call</option>
+            <option value="Bet">Bet</option>
+            <option value="Raise">Raise</option>
+            <option value="AllIn">AllIn</option>
+          </select>
+          <input type="number" id="new_amount" min="0" placeholder="Amount" style="width:100px">
+          <button type="button" id="add_action_btn">Add</button>
+        </div>
+      </section>
+
+      <div class="mode-tabs">
+        <button type="button" id="mode_analyze_btn" class="mode-tab active">Analyze</button>
+        <button type="button" id="mode_play_btn" class="mode-tab">Play</button>
+      </div>
+
+      <div id="analyze_panel" class="panel">
+        <div class="actions-row">
+          <button type="button" id="solve_btn" class="primary">Solve</button>
+          <button type="button" id="clear_btn">Clear</button>
+        </div>
+      </div>
+
+      <div id="play_panel" class="panel hidden">
+        <div class="play-status" id="play_status"></div>
+        <div class="play-cards">
+          <div class="hand-display">
+            <span class="label">Hero</span>
+            <span id="play_hero_cards" class="cards">—</span>
+          </div>
+          <div class="hand-display">
+            <span class="label">Board</span>
+            <span id="play_board" class="cards">—</span>
+          </div>
+        </div>
+        <div class="play-actions" id="play_actions"></div>
+        <div class="actions-row">
+          <button type="button" id="new_hand_btn" class="primary">New hand</button>
+        </div>
+      </div>
+
+      <section id="output_section" class="card output-section hidden">
+        <h2>Recommendation</h2>
+        <div id="error_msg" class="error hidden"></div>
+        <div class="output-grid">
+          <div class="output-block">
+            <h3>Actions & EV</h3>
+            <ul id="actions_ev"></ul>
+          </div>
+          <div class="output-block">
+            <h3>Strategy</h3>
+            <ul id="strategy_list"></ul>
+          </div>
+          <div class="output-block">
+            <h3>Equity</h3>
+            <p id="equity_val">—</p>
+          </div>
+          <div class="output-block">
+            <h3>Opponent range</h3>
+            <p id="range_estimate">—</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="range-grid.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
